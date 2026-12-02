@@ -47,5 +47,25 @@ public class SingleDimensionalArray {
             System.out.println(e.getMessage());
         }
     }
+
+    public void Search(int value){
+        for(int index = 0; index < intArray.length; index++) {
+            if(intArray[index] == value){
+                System.out.println("Value found at index " + index);
+                return;
+            }
+        }
+        System.out.println("Element not found");
+    }
+
+    public void Delete(int index){
+        try {
+            intArray[index] = Integer.MIN_VALUE;
+            System.out.println("Element deleted at index " + index);
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Index out of bound of array");
+        }
+    }
 }
 
