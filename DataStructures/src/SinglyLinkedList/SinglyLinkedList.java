@@ -262,4 +262,99 @@ public class SinglyLinkedList {
             return currentNode;
         }
     }
+
+//    Rotate
+//    This function should rotate all the nodes in the list by some number passed in.
+//    For instance, if your list looks like 1 -> 2 -> 3 -> 4 -> 5 and you rotate by 2,
+//    the list should be modified to 3 -> 4 -> 5 -> 1 -> 2. The number passed in  to rotate can be any integer.
+//    Time Complexity : O(N), where N is the length of the list.
+//    Space Complexity : O(1)
+
+    //Rotate
+    public String rotate(int number) {
+        if(size == 0) {
+            System.out.println("Linked list is empty. Nothing to rotate");
+            return null;
+        }
+        else if(number <= 0 || number > size) {
+            System.out.println("Number provided to rotate is out of bound");
+            return null;
+        }
+        else {
+            Node currentNode = head;
+
+            for(int index = 0; index < number; index++) {
+                tail.next = currentNode;
+                tail = currentNode;
+                currentNode = currentNode.next;
+                tail.next = null;
+            }
+            head = currentNode;
+            System.out.println("Linked list rotated");
+            return "Success";
+        }
+    }
+
+//    Set
+//    This function should accept an index and a value and update the value of the node
+//    in the SinglyLinkedList at the index with new value. It should return true if the node is updated
+//    successfully or false if an invalid index is passed in.
+    public boolean Set(int index, int value) {
+        if(index < 0 || index >= size) {
+            System.out.println("Index out of bound");
+            return false;
+        }
+        else {
+            Node currentNode = head;
+            for(int i = 0; i < index; i++) {
+                currentNode = currentNode.next;
+            }
+            currentNode.value = value;
+            return true;
+        }
+    }
+
+//    Singly Linked List - Remove
+//    Implement a function on the SinglyLinkedList class which should remove a node at a
+//    specified index in a SinglyLinkedList. If the index is valid it should return the
+//    removed node otherwise it should return null.
+    public Node Remove(int index) {
+        if(index < 0 || index >= size){
+            System.out.println("Element out of bound");
+            return null;
+        }
+        else if(index == 0) {
+            Node removedNode = head;
+            if(size == 1) {
+                head = tail = null;
+            }
+            else {
+                Node newHead = head.next;
+                head.next = null;
+                head = newHead;
+            }
+
+            size--;
+            return removedNode;
+        }
+        else {
+            Node currentNode = head;
+            Node previousNode = new Node();
+            for(int i = 0; i < index; i++) {
+                previousNode = currentNode;
+                currentNode = currentNode.next;
+            }
+
+            if(index == size - 1) {
+                previousNode.next = null;
+                tail = previousNode;
+            }
+            else {
+                previousNode.next = currentNode.next;
+                currentNode.next = null;
+            }
+            size--;
+            return currentNode;
+        }
+    }
 }

@@ -56,11 +56,30 @@ public class Main {
         singlyLinkedList.Push(10);  // Success
         singlyLinkedList.Push(15);  // Success
         singlyLinkedList.Push(20);  // Success
+        singlyLinkedList.Push(25);  // Success
 
         System.out.println(singlyLinkedList.get(0).value);    // 5
         System.out.println(singlyLinkedList.get(1).value);    // 10
         System.out.println(singlyLinkedList.get(2).value);   // 15
         System.out.println(singlyLinkedList.get(3).value);    // 20
         System.out.println(singlyLinkedList.get(4).value);    // Null
+
+        singlyLinkedList.Traverse();
+//        singlyLinkedList.rotate(2);
+//        singlyLinkedList.Traverse();
+
+//        singlyLinkedList.Set(0,10);  // True
+//        singlyLinkedList.Set(1,20);  // True
+//        singlyLinkedList.Set(4,50);
+//        singlyLinkedList.Traverse();
+
+        System.out.println(singlyLinkedList.Remove(2).value); // 15
+        singlyLinkedList.Remove(100); // null
+        System.out.println(singlyLinkedList.size);// 4
+        System.out.println(singlyLinkedList.head.value);   // 5
+        System.out.println(singlyLinkedList.head.next.value);  // 10
+        System.out.println(singlyLinkedList.head.next.next.value);  // 20
+        singlyLinkedList.Traverse();
+
     }
 }
