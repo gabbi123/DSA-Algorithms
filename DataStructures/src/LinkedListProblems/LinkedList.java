@@ -17,6 +17,10 @@ public class LinkedList {
     }
 
     public void Insert(int nodeValue) {
+        if(head == null) {
+            Create(nodeValue);
+            return;
+        }
         Node newNode = new Node();
         newNode.value = nodeValue;
         newNode.next = null;
@@ -124,4 +128,6 @@ public class LinkedList {
         }
         tail.next = null;
     }
+
+
 }
